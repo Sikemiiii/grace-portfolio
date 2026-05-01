@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grace Olafioye — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --cream2: #F3EDE3;
+    --cream3: #EBE2D5;
+    --sand: #D9CDBF;
+    --warm-brown: #7C6A58;
+    --brown: #5C4A38;
+    --dark: #2C1F14;
+    --green: #3D6B50;
+    --green-light: #EBF2ED;
+    --green-mid: #C2D9C8;
+    --amber: #A0692A;
+    --amber-light: #F5ECD8;
+    --purple: #5A4A7A;
+    --purple-light: #EEEAF5;
+    --text: #2C1F14;
+    --text2: #6B5744;
+    --text3: #9C8472;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* SUBTLE GRAIN TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(250, 247, 242, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--cream3);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--dark);
+    letter-spacing: 0.5px;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--green); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 48px 80px;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--green);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -1px;
+    color: var(--dark);
+    margin-bottom: 32px;
+    max-width: 900px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--green);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text2);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+
+  .pill {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 7px 18px;
+    border-radius: 40px;
+    border: 1px solid var(--sand);
+    color: var(--text2);
+    background: transparent;
+  }
+
+  .pill.pm { background: var(--purple-light); color: var(--purple); border-color: #C8C0DC; }
+  .pill.dev { background: var(--green-light); color: var(--green); border-color: var(--green-mid); }
+  .pill.data { background: var(--amber-light); color: var(--amber); border-color: #DFC49A; }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+  }
+
+  .stat {
+    border-left: 2px solid var(--green-mid);
+    padding-left: 20px;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--dark);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* DECORATIVE CIRCLE */
+  .hero-deco {
+    position: absolute;
+    right: -80px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    border: 1px solid var(--cream3);
+    pointer-events: none;
+  }
+
+  .hero-deco::before {
+    content: '';
+    position: absolute;
+    inset: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--sand);
+  }
+
+  /* SECTION COMMON */
+  section {
+    padding: 100px 48px;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--green);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+
+  .section-title em { font-style: italic; color: var(--green); }
+
+  .section-intro {
+    font-size: 15px;
+    color: var(--text2);
+    max-width: 500px;
+    margin-bottom: 64px;
+    line-height: 1.8;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, var(--cream3), var(--sand), var(--cream3));
+    margin: 0 48px;
+    width: calc(100% - 96px);
+  }
+
+  /* PROJECT CARDS */
+  .projects-list { display: flex; flex-direction: column; gap: 1px; background: var(--cream3); border: 1px solid var(--cream3); border-radius: 20px; overflow: hidden; }
+
+  .proj-card {
+    background: var(--cream);
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: start;
+    transition: background 0.25s;
+    cursor: default;
+  }
+
+  .proj-card:hover { background: var(--cream2); }
+
+  .proj-card-left { display: flex; flex-direction: column; }
+
+  .proj-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+
+  .proj-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+
+  .proj-icon.pm { background: var(--purple-light); }
+  .proj-icon.dev { background: var(--green-light); }
+  .proj-icon.data { background: var(--amber-light); }
+
+  .proj-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--dark);
+    line-height: 1.2;
+  }
+
+  .proj-role {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-top: 2px;
+  }
+
+  .proj-desc {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    max-width: 620px;
+  }
+
+  .proj-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    background: var(--cream2);
+    border: 1px solid var(--cream3);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  .proj-metrics { display: flex; flex-direction: column; gap: 12px; min-width: 140px; }
+
+  .metric-box {
+    background: var(--cream2);
+    border: 1px solid var(--cream3);
+    border-radius: 12px;
+    padding: 14px 18px;
+    text-align: right;
+  }
+
+  .metric-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--dark);
+    display: block;
+    line-height: 1;
+  }
+
+  .metric-lbl { font-size: 10px; color: var(--text3); letter-spacing: 0.5px; margin-top: 3px; display: block; }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    align-self: flex-start;
+  }
+
+  .status-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+  .badge-live { background: #EBF2ED; color: var(--green); }
+  .badge-live::before { background: var(--green); }
+  .badge-progress { background: var(--amber-light); color: var(--amber); }
+  .badge-progress::before { background: var(--amber); }
+  .badge-complete { background: var(--purple-light); color: var(--purple); }
+  .badge-complete::before { background: var(--purple); }
+
+  /* DEVOPS PHASES */
+  .phases { display: flex; flex-direction: column; gap: 16px; }
+
+  .phase {
+    background: var(--cream);
+    border: 1px solid var(--cream3);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .phase-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 28px;
+    background: var(--cream2);
+    border-bottom: 1px solid var(--cream3);
+  }
+
+  .phase-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--green);
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .phase-num.pending { background: var(--sand); color: var(--text2); }
+
+  .phase-title-text { font-size: 15px; font-weight: 400; color: var(--dark); flex: 1; }
+
+  .phase-status {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+
+  .pstatus-done { background: var(--green-light); color: var(--green); }
+  .pstatus-next { background: var(--amber-light); color: var(--amber); }
+  .pstatus-planned { background: var(--cream3); color: var(--text3); }
+
+  .phase-body { padding: 20px 28px; }
+  .phase-items { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .phase-items li {
+    font-size: 13px;
+    color: var(--text2);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    line-height: 1.6;
+  }
+
+  .phase-items li::before {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--green-mid);
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  .phase-items li.pend::before { background: var(--sand); }
+
+  /* CONTACT */
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .contact-left p {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .contact-items { display: flex; flex-direction: column; gap: 16px; }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px;
+    background: var(--cream2);
+    border: 1px solid var(--cream3);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--dark);
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .contact-item:hover { background: var(--green-light); border-color: var(--green-mid); }
+
+  .contact-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--cream);
+    border: 1px solid var(--cream3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .contact-item-label { font-size: 11px; color: var(--text3); letter-spacing: 0.5px; margin-bottom: 2px; }
+  .contact-item-val { font-size: 14px; font-weight: 400; }
+
+  .avail-card {
+    background: var(--green-light);
+    border: 1px solid var(--green-mid);
+    border-radius: 20px;
+    padding: 40px;
+  }
+
+  .avail-dot-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .avail-pulse {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--green);
+    position: relative;
+  }
+
+  .avail-pulse::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1px solid var(--green);
+    opacity: 0.4;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.4; } 50% { transform: scale(1.4); opacity: 0; } }
+
+  .avail-text { font-size: 12px; color: var(--green); letter-spacing: 0.5px; }
+
+  .avail-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+
+  .avail-card p { font-size: 14px; color: var(--text2); line-height: 1.8; margin-bottom: 28px; }
+
+  .cta-btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--green);
+    color: white;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .cta-btn:hover { background: var(--brown); transform: translateY(-1px); }
+
+  /* ABOUT / CERTS */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .about-card {
+    background: var(--cream2);
+    border: 1px solid var(--cream3);
+    border-radius: 16px;
+    padding: 28px;
+  }
+
+  .about-card h3 {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 16px;
+  }
+
+  .about-card ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .about-card ul li {
+    font-size: 13px;
+    color: var(--text2);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--cream3);
+    line-height: 1.5;
+  }
+
+  .about-card ul li:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .skills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-chip {
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    color: var(--text2);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 48px;
+    border-top: 1px solid var(--cream3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  footer p { font-size: 12px; color: var(--text3); }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--dark);
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    section { padding: 72px 24px; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+    .proj-card { grid-template-columns: 1fr; }
+    .contact-wrap { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .divider { margin: 0 24px; width: calc(100% - 48px); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Grace Olafioye</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#devops">DevOps</a></li>
+    <li><a href="#data">Data</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-deco"></div>
+  <div class="hero-eyebrow">Available for internships · Lagos, Nigeria</div>
+  <h1>Product thinker.<br><em>Technical builder.</em></h1>
+  <p class="hero-sub">CS student at McPherson University shipping real products — fintech payment systems, food-tech automation, CI/CD pipelines, and AI detection models.</p>
+  <div class="hero-pills">
+    <span class="pill pm">Product Management</span>
+    <span class="pill dev">DevOps / CI-CD</span>
+    <span class="pill data">Data Science & ML</span>
+    <span class="pill">Python · SQL · React</span>
+    <span class="pill">CGPA 4.82</span>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">3hr→10s</span>
+      <span class="stat-label">Reporting automation</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">98.12%</span>
+      <span class="stat-label">LSTM model accuracy</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">500+</span>
+      <span class="stat-label">Students reached</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">2</span>
+      <span class="stat-label">Ventures co-founded / led</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WORK / PRODUCT -->
+<section id="work">
+  <div class="section-label">Product work</div>
+  <h2 class="section-title">Building things<br><em>that matter</em></h2>
+  <p class="section-intro">Hands-on product management across fintech, fitness, and food-tech — shipping features, debugging production, and owning outcomes.</p>
+
+  <div class="projects-list fade-in">
+
+    <div class="proj-card">
+      <div class="proj-card-left">
+        <div class="proj-top">
+          <div class="proj-icon pm">🍔</div>
+          <div>
+            <div class="proj-name">FoodEase — WhatsApp Bot Automation</div>
+            <div class="proj-role">Product Owner · Fusion Intelligence Technologies · 2026–present</div>
+          </div>
+        </div>
+        <span class="status-badge badge-live">Live</span>
+        <p class="proj-desc">Architected a Python automation pipeline that processes raw Excel order logs, removes duplicate order IDs, and calculates daily commissions — reducing reporting time from 3 hours to 10 seconds. Built a churn-tracking system using abandoned order IDs, enabling leadership to monitor daily payment funnel drop-off. Connected pipeline: Excel → Python → Google Sheets → Looker Studio → auto-generated PDF reports.</p>
+        <div class="proj-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Looker Studio</span>
+          <span class="tag">Google Sheets API</span>
+          <span class="tag">Automation</span>
+          <span class="tag">Churn tracking</span>
+        </div>
+      </div>
+      <div class="proj-metrics">
+        <div class="metric-box">
+          <span class="metric-val">3hr→10s</span>
+          <span class="metric-lbl">Report time</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-val">Multi-partner</span>
+          <span class="metric-lbl">Commission reconciliation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-card-left">
+        <div class="proj-top">
+          <div class="proj-icon pm">🏋️</div>
+          <div>
+            <div class="proj-name">Pure Fitness Africa — Gym App</div>
+            <div class="proj-role">Product Associate → Product Management Intern · 2025–2026</div>
+          </div>
+        </div>
+        <span class="status-badge badge-live">Live · Two branches</span>
+        <p class="proj-desc">Managed booking logic, admin card charging, OTP verification, and card management for two gym branches. Diagnosed and resolved a Paystack card authorization failure by correcting a misconfigured API endpoint. Collaborated with engineers to implement refresh-token authentication, eliminating frequent user logouts. Introduced back-dated booking so staff could create in-person bookings while keeping system records accurate.</p>
+        <div class="proj-tags">
+          <span class="tag">Paystack API</span>
+          <span class="tag">Auth flows</span>
+          <span class="tag">SQL debugging</span>
+          <span class="tag">Booking logic</span>
+          <span class="tag">OTP</span>
+        </div>
+      </div>
+      <div class="proj-metrics">
+        <div class="metric-box">
+          <span class="metric-val">2</span>
+          <span class="metric-lbl">Gym branches</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-card-left">
+        <div class="proj-top">
+          <div class="proj-icon pm">🚗</div>
+          <div>
+            <div class="proj-name">Diverse Labs — Virtual Car Showroom</div>
+            <div class="proj-role">Co-founder & Operations Lead · 2025–present</div>
+          </div>
+        </div>
+        <span class="status-badge badge-live">MVP Shipped</span>
+        <p class="proj-desc">Co-founded Diverse Labs and led delivery of an interactive 3D virtual car showroom demo. Coordinated cross-functional collaboration with 3D artists and developers, ran user testing sessions, and iterated features based on feedback — all within one month from concept to working MVP.</p>
+        <div class="proj-tags">
+          <span class="tag">3D web</span>
+          <span class="tag">MVP delivery</span>
+          <span class="tag">User testing</span>
+          <span class="tag">Cross-functional</span>
+        </div>
+      </div>
+      <div class="proj-metrics">
+        <div class="metric-box">
+          <span class="metric-val">&lt; 1mo</span>
+          <span class="metric-lbl">Concept to MVP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-card-left">
+        <div class="proj-top">
+          <div class="proj-icon pm">🍷</div>
+          <div>
+            <div class="proj-name">Wine Quality Prediction Model</div>
+            <div class="proj-role">PM Intern · McPherson University · 2024</div>
+          </div>
+        </div>
+        <span class="status-badge badge-complete">Complete</span>
+        <p class="proj-desc">Led a team of 3 to develop a predictive ML model for wine quality testing. Conducted market and user research to guide algorithm selection — achieving 15% accuracy improvement over prior solutions, 20% reduction in computational time, and a 30% usability increase through a redesigned interface.</p>
+        <div class="proj-tags">
+          <span class="tag">Supervised ML</span>
+          <span class="tag">User research</span>
+          <span class="tag">Team lead</span>
+          <span class="tag">UI design</span>
+        </div>
+      </div>
+      <div class="proj-metrics">
+        <div class="metric-box">
+          <span class="metric-val">+15%</span>
+          <span class="metric-lbl">Accuracy gain</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-val">+30%</span>
+          <span class="metric-lbl">Usability</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DEVOPS -->
+<section id="devops">
+  <div class="section-label">DevOps & Infrastructure</div>
+  <h2 class="section-title">Building the<br><em>pipeline</em></h2>
+  <p class="section-intro">A 4-phase CI/CD infrastructure project transforming a manually deployed gym app into a fully automated, cloud-hosted system.</p>
+
+  <div class="phases fade-in">
+    <div class="phase">
+      <div class="phase-head">
+        <div class="phase-num">01</div>
+        <span class="phase-title-text">CI Pipeline & Containerization</span>
+        <span class="phase-status pstatus-done">Complete</span>
+      </div>
+      <div class="phase-body">
+        <ul class="phase-items">
+          <li>GitHub Actions workflow triggers on every code push — spins up a live server environment automatically</li>
+          <li>Newman (Postman CLI) runs automated QA tests against critical endpoints including Paystack integration; pipeline halts on failure</li>
+          <li>Docker containers for frontend (nginx:alpine) and backend (node:18-alpine) built after tests pass</li>
+          <li>Professional README with architecture flow diagram — standalone portfolio piece demonstrating system design thinking</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head">
+        <div class="phase-num pending">02</div>
+        <span class="phase-title-text">Cloud Infrastructure via Terraform & AWS</span>
+        <span class="phase-status pstatus-next">Up next</span>
+      </div>
+      <div class="phase-body">
+        <ul class="phase-items">
+          <li class="pend">Terraform IaC files to provision EC2 instances or ECS container services — no manual AWS console configuration</li>
+          <li class="pend">Secure VPC setup with configured security groups and traffic controls</li>
+          <li class="pend">Environment optimised for the Gym App's Docker containers</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head">
+        <div class="phase-num pending">03</div>
+        <span class="phase-title-text">Continuous Deployment</span>
+        <span class="phase-status pstatus-planned">Planned</span>
+      </div>
+      <div class="phase-body">
+        <ul class="phase-items">
+          <li class="pend">GitHub Actions extended to push validated Docker images to AWS ECR automatically</li>
+          <li class="pend">Auto-deploy to live AWS servers after every successful build</li>
+          <li class="pend">Zero-downtime rollout strategy — new features ship without disrupting active users</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head">
+        <div class="phase-num pending">04</div>
+        <span class="phase-title-text">Monitoring & Alerting</span>
+        <span class="phase-status pstatus-planned">Planned</span>
+      </div>
+      <div class="phase-body">
+        <ul class="phase-items">
+          <li class="pend">Server and application health tracking dashboards</li>
+          <li class="pend">Automated alerts for endpoint failures or memory spikes</li>
+          <li class="pend">Operational data surfaced for strategic decision-making without backend log access</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DATA -->
+<section id="data">
+  <div class="section-label">Data & Machine Learning</div>
+  <h2 class="section-title">From raw data<br><em>to insight</em></h2>
+  <p class="section-intro">Time-series modelling, predictive analytics, and product data systems built for real operational decisions.</p>
+
+  <div class="projects-list fade-in">
+
+    <div class="proj-card">
+      <div class="proj-card-left">
+        <div class="proj-top">
+          <div class="proj-icon data">🧠</div>
+          <div>
+            <div class="proj-name">PIML — LSTM Hazardous Gas Detection</div>
+            <div class="proj-role">Final Year Project · McPherson University · 2026</div>
+          </div>
+        </div>
+        <span class="status-badge badge-progress">In progress</span>
+        <p class="proj-desc">Physics-Informed Machine Learning model using LSTM networks to detect hazardous gas levels from industrial sensor time-series data. Built the full preprocessing, training, and validation pipeline in Python with TensorFlow/Keras. Currently integrating predictions into a real-time prototype monitoring system for early hazard detection.</p>
+        <div class="proj-tags">
+          <span class="tag">Python</span>
+          <span class="tag">TensorFlow</span>
+          <span class="tag">Keras</span>
+          <span class="tag">LSTM</span>
+          <span class="tag">Time-series</span>
+          <span class="tag">PIML</span>
+        </div>
+      </div>
+      <div class="proj-metrics">
+        <div class="metric-box">
+          <span class="metric-val">98.12%</span>
+          <span class="metric-lbl">Accuracy</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-val">LSTM</span>
+          <span class="metric-lbl">Architecture</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-card-left">
+        <div class="proj-top">
+          <div class="proj-icon data">📊</div>
+          <div>
+            <div class="proj-name">FoodEase Churn & Revenue Analytics</div>
+            <div class="proj-role">Data Engineering · Fusion Intelligence Technologies · 2026</div>
+          </div>
+        </div>
+        <span class="status-badge badge-live">Live</span>
+        <p class="proj-desc">Designed a churn-tracking system using abandoned order IDs to surface daily drop-off rates. Automated revenue grouping and commission reconciliation across multiple restaurant partners. Full pipeline: Excel order logs → Python deduplication → Google Sheets → Looker Studio dashboard → nightly PDF reports.</p>
+        <div class="proj-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Looker Studio</span>
+          <span class="tag">Google Sheets API</span>
+          <span class="tag">Data pipelines</span>
+        </div>
+      </div>
+      <div class="proj-metrics">
+        <div class="metric-box">
+          <span class="metric-val">Nightly</span>
+          <span class="metric-lbl">Auto PDF reports</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Background</div>
+  <h2 class="section-title">Education &<br><em>credentials</em></h2>
+  <p class="section-intro">Final-year CS student with a 4.82 CGPA, six product certifications, and two active leadership roles across fintech and campus communities.</p>
+
+  <div class="about-grid fade-in">
+    <div class="about-card">
+      <h3>Education</h3>
+      <ul>
+        <li>B.Sc. Computer Science — McPherson University<br><span style="font-size:11px;color:var(--text3);">Oct 2022 – July 2026 (in view) · CGPA 4.82</span></li>
+      </ul>
+    </div>
+    <div class="about-card">
+      <h3>Leadership</h3>
+      <ul>
+        <li>Cowrywise Campus Lead / Ambassador<br><span style="font-size:11px;color:var(--text3);">500+ students reached · 25% user base growth</span></li>
+        <li>Cleva Campus Lead / Ambassador<br><span style="font-size:11px;color:var(--text3);">200+ students engaged · 20% market share growth</span></li>
+        <li>Executive Member, NACOS — McPherson University<br><span style="font-size:11px;color:var(--text3);">Hackathon (150 participants) · Seminar (200 attendees)</span></li>
+      </ul>
+    </div>
+    <div class="about-card">
+      <h3>Certifications</h3>
+      <ul>
+        <li>Product Management Job Simulation — Electronic Arts</li>
+        <li>AI and Product Management</li>
+        <li>Technical Product Management Fundamentals</li>
+        <li>APIs for Product Managers</li>
+        <li>Agile Project Management — HP Life</li>
+        <li>Quality Assurance for Product Managers</li>
+      </ul>
+    </div>
+    <div class="about-card">
+      <h3>Technical skills</h3>
+      <div class="skills-row">
+        <span class="skill-chip">Python</span>
+        <span class="skill-chip">SQL</span>
+        <span class="skill-chip">JavaScript</span>
+        <span class="skill-chip">React</span>
+        <span class="skill-chip">Java</span>
+        <span class="skill-chip">C</span>
+        <span class="skill-chip">TensorFlow</span>
+        <span class="skill-chip">Keras</span>
+        <span class="skill-chip">GitHub Actions</span>
+        <span class="skill-chip">Docker</span>
+        <span class="skill-chip">Jira</span>
+        <span class="skill-chip">Notion</span>
+        <span class="skill-chip">Looker Studio</span>
+        <span class="skill-chip">Google Analytics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get in touch</div>
+  <h2 class="section-title">Let's work<br><em>together</em></h2>
+
+  <div class="contact-wrap fade-in">
+    <div class="contact-left">
+      <p>I am currently open to product management, DevOps, and data internships, as well as full-time opportunities after my July 2026 graduation. If your team values someone who can think in products and build in code, I would love to hear from you.</p>
+      <div class="contact-items">
+        <a href="mailto:graceolafioye770@gmail.com" class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-val">graceolafioye770@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com" class="contact-item" target="_blank">
+          <div class="contact-icon">in</div>
+          <div>
+            <div class="contact-item-label">LinkedIn</div>
+            <div class="contact-item-val">linkedin.com/in/graceolafioye</div>
+          </div>
+        </a>
+        <a href="tel:+2349123596744" class="contact-item">
+          <div class="contact-icon">☎</div>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-val">+234 912 359 6744</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="avail-card">
+      <div class="avail-dot-row">
+        <div class="avail-pulse"></div>
+        <span class="avail-text">Open to opportunities</span>
+      </div>
+      <h3>Currently available for internships and new roles</h3>
+      <p>Based in Lagos, Nigeria. Available remotely or on-site. Graduating July 2026 and actively seeking product, technical, or data roles where I can build things that matter.</p>
+      <a href="mailto:graceolafioye770@gmail.com" class="cta-btn">Send me a message</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Grace Olafioye</span>
+  <p>© 2026 · Built with care · Lagos, Nigeria</p>
+  <p style="font-size:11px;color:var(--text3);">graceolafioye770@gmail.com</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
